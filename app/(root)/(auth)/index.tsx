@@ -12,6 +12,7 @@ import {
 } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
+import { Link } from "expo-router";
 
 export default function Index() {
   return (
@@ -54,9 +55,11 @@ export default function Index() {
             <GoogleAuthButton />
           </Animated.View>
           <Animated.View entering={FadeInDown.delay(300)}>
-            <TouchableOpacity className="bg-slate-300 rounded-md flex-row justify-center items-center py-4 gap-4">
-              <Text className="text-xl font-medium">Other options</Text>
-            </TouchableOpacity>
+            <Link href="/(root)/(auth)/other-options" asChild>
+              <TouchableOpacity style={styles.otherButton}>
+                <Text className="text-xl font-medium">Other options</Text>
+              </TouchableOpacity>
+            </Link>
           </Animated.View>
         </View>
         <Animated.View
@@ -88,5 +91,14 @@ const styles = StyleSheet.create({
     fontSize: 32,
     lineHeight: 36,
     marginVertical: 10,
+  },
+   otherButton: {
+    backgroundColor: '#f0f0f0',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 17,
+    borderRadius: 12,
+    gap: 4,
   },
 });

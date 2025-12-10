@@ -12,7 +12,14 @@ import { useEffect } from "react";
 
 SplashScreen.preventAutoHideAsync();
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5,
+      retry: 1,
+    },
+  },
+});
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -22,10 +29,10 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    if (loaded || error)  SplashScreen.hideAsync()
-  }, [loaded, error])
+    if (loaded || error) SplashScreen.hideAsync();
+  }, [loaded, error]);
 
-  if (!loaded && !error) return null
+  if (!loaded && !error) return null;
 
   return (
     <GestureHandlerRootView className="flex-1">
