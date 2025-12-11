@@ -1,8 +1,10 @@
+import { ImageSourcePropType } from "react-native";
+
 export interface Category {
   id: string;
   name: string;
   placesCount: number;
-  image: ReturnType<typeof require>;
+  image: ImageSourcePropType;
   backgroundColor: string;
 }
 

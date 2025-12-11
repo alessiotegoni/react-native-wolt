@@ -1,3 +1,5 @@
+import { ImageSourcePropType } from "react-native";
+
 export interface Restaurant {
   id: string;
   name: string;
@@ -8,7 +10,7 @@ export interface Restaurant {
   deliveryTime: string;
   deliveryFee: number;
   minOrder: number;
-  image: ReturnType<typeof require>;
+  image: ImageSourcePropType
   location: {
     address: string;
     latitude: number;
