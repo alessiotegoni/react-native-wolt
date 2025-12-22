@@ -1,12 +1,14 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
 import React from "react";
-import { TouchableOpacity } from "react-native";
+import { Platform, TouchableOpacity } from "react-native";
 
 export default function PrivateLayout() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="(modal)/map" />
+      <Stack.Screen name="(modal)/(restaurant)/[id]" />
       <Stack.Screen
         name="(modal)/location"
         options={{
@@ -35,7 +37,7 @@ export default function PrivateLayout() {
           headerTitle: "",
           contentStyle: { backgroundColor: "#fff" },
           presentation: "formSheet",
-          sheetAllowedDetents: "fitToContents",
+          sheetAllowedDetents: Platform.OS === "ios" ? "fitToContents" : [0.7],
           sheetCornerRadius: 30,
           sheetGrabberVisible: true,
           headerShadowVisible: false,

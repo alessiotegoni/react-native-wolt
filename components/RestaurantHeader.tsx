@@ -24,8 +24,6 @@ export default function RestaurantHeader({
 }: RestaurantHeaderProps) {
   const insets = useSafeAreaInsets();
 
-  console.log(scrollOffset);
-
   /*
     --- 📘 GUIDA ALLE ANIMAZIONI (REANIMATED) ---
 
@@ -146,9 +144,11 @@ export default function RestaurantHeader({
               <Ionicons name="filter" size={20} />
             </TouchableOpacity>
           </Link>
-          <TouchableOpacity style={styles.iconButton}>
-            <Ionicons name="map-outline" size={20} />
-          </TouchableOpacity>
+          <Link href="/(root)/(private)/(modal)/map" asChild>
+            <TouchableOpacity style={styles.iconButton}>
+              <Ionicons name="map-outline" size={20} />
+            </TouchableOpacity>
+          </Link>
         </View>
       </Animated.View>
       <Animated.View style={[styles.header2, header2Styles]}>
