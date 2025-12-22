@@ -1,8 +1,9 @@
-// import { createMMKV } from 'react-native-mmkv';
+import { createMMKV } from "react-native-mmkv";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { StateStorage } from "zustand/middleware";
 
-// const storage = createMMKV(); necessita di una development build
+// necessita di una development build
+// const storage = createMMKV();
 
 export const zustandStorage: StateStorage = {
   setItem: (name, value) => {
