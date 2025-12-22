@@ -1,13 +1,6 @@
 import { Colors, Fonts } from "@/constants/theme";
 import { useState } from "react";
-import {
-  ScrollView,
-  StyleSheet,
-  Switch,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { StyleSheet, Switch, Text, TouchableOpacity, View } from "react-native";
 
 const cuisineFilters = [
   "Pizza",
@@ -78,7 +71,7 @@ export default function filterScreen() {
       {/* Price Filter */}
       <View style={styles.filterSection}>
         <Text style={styles.sectionTitle}>PRICE</Text>
-        <View style={styles.chipContainer}>
+        <View style={[styles.chipContainer]}>
           {priceFilters.map((price) => (
             <TouchableOpacity
               key={price}
@@ -117,11 +110,7 @@ export default function filterScreen() {
       {/* Sort By */}
       <View style={styles.filterSection}>
         <Text style={styles.sectionTitle}>SORT BY</Text>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={styles.chipContainer}
-        >
+        <View style={styles.chipContainer}>
           {sortOptions.map((option) => (
             <TouchableOpacity
               key={option}
@@ -141,7 +130,7 @@ export default function filterScreen() {
               </Text>
             </TouchableOpacity>
           ))}
-        </ScrollView>
+        </View>
       </View>
 
       {/* Apply Button */}

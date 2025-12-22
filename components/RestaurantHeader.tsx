@@ -1,15 +1,22 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import React from "react";
-import Animated, { SharedValue } from "react-native-reanimated";
 import { Colors } from "@/constants/theme";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Link } from "expo-router";
+import React from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import Animated, {
+  Extrapolation,
+  interpolate,
+  SharedValue,
+  useAnimatedStyle,
+} from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface RestaurantHeaderProps {
   title: string;
   scrollOffset: SharedValue<number>;
 }
+
+const SCROLL_THRESHOLD = 60;
 
 export default function RestaurantHeader({
   title,
@@ -17,9 +24,113 @@ export default function RestaurantHeader({
 }: RestaurantHeaderProps) {
   const insets = useSafeAreaInsets();
 
+  console.log(scrollOffset);
+
+  /*
+    --- 📘 GUIDA ALLE ANIMAZIONI (REANIMATED) ---
+
+    1. useAnimatedStyle:
+       Le animazioni in React Native non devono bloccare il "Thread Javascript" (dove gira la logica dell'app).
+       Questo hook ci permette di creare stili che girano sul "UI Thread" (nativo), super fluidi a 60fps.
+       React NON si ri-renderizza quando questi valori cambiano. È magia nativa.
+  */
+
+  const header1Styles = useAnimatedStyle(() => {
+    /*
+      2. INTERPOLATE (Il Traduttore):
+      La funzione interpolate serve a trasformare un numero in un altro numero.
+      Immaginala come un traduttore: "Se lo scroll è X, allora l'opacità deve essere Y".
+    */
+    const opacity = interpolate(
+      // [INPUT] IL VALORE CHE CAMBIA (Il Trigger)
+      // Qui ascoltiamo i pixel scrollati (es. 0, 10, 50, 100...)
+      scrollOffset.value,
+
+      // [INPUT RANGE] LA DOMANDA ("Se il valore è tra...")
+      // Stiamo dicendo: "Analizza lo scroll da 0px fino a 36px" (60 * 0.6)
+      [0, SCROLL_THRESHOLD * 0.3],
+
+      // [OUTPUT RANGE] LA RISPOSTA ("...allora restituisci...")
+      // Qui mappiamo i valori sopra.
+      // - Se scroll è 0 (inizio) -> Opacità 1 (visibile)
+      // - Se scroll è 36 (fine) -> Opacità 0 (invisibile)
+      // I valori intermedi sono calcolati automaticamente (es. scroll 18 -> opacità 0.5)
+      [1, 0],
+
+      // [EXTRAPOLATION] IL LIMITE
+      // CLAMP significa "Blocca". Se lo scroll va oltre 36 (es. 1000px),
+      // non continuare a calcolare opacità negativa (-50). Fermati all'ultimo valore valido (0).
+      Extrapolation.CLAMP
+    );
+    const translateY = interpolate(
+      scrollOffset.value,
+      [0, SCROLL_THRESHOLD * 0.6],
+      [0, -10],
+      Extrapolation.CLAMP
+    );
+
+    return {
+      opacity,
+      transform: [{ translateY }],
+      pointerEvents: opacity > 0.5 ? "auto" : "none",
+    };
+  });
+
+  const header2Styles = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      scrollOffset.value,
+      [0, SCROLL_THRESHOLD * 0.6], // Stesso range di input (0px -> 36px)
+      [0, 1], // OUTPUT INVERTITO: da 0 (invisibile) a 1 (visibile)
+      Extrapolation.CLAMP
+    );
+
+    const translateY = interpolate(
+      scrollOffset.value,
+      [0, SCROLL_THRESHOLD * 0.8],
+      [-10, 0],
+      Extrapolation.CLAMP
+    );
+
+    return {
+      opacity,
+      transform: [{ translateY }],
+      pointerEvents: opacity > 0.5 ? "auto" : "none",
+    };
+  });
+
+  const shadowStyles = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      scrollOffset.value,
+      [0, SCROLL_THRESHOLD],
+      [0, 1],
+      Extrapolation.CLAMP
+    );
+
+    return { shadowOpacity: opacity * 0.1, elevation: opacity * 4 };
+  });
+
+  const header2TitleStyles = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      scrollOffset.value,
+      [0, SCROLL_THRESHOLD + 10],
+      [0, 1],
+      Extrapolation.CLAMP
+    );
+    const translateY = interpolate(
+      scrollOffset.value,
+      [0, SCROLL_THRESHOLD + 10],
+      [-10, 0],
+      Extrapolation.CLAMP
+    );
+
+    return { opacity, transform: [{ translateY }] };
+  });
+
   return (
-    <Animated.View style={[styles.headerContainer, { paddingTop: insets.top }]}>
-      <Animated.View style={[styles.header1]}>
+    <Animated.View
+      style={[styles.headerContainer, shadowStyles, { paddingTop: insets.top }]}
+    >
+      <Animated.View style={[styles.header1, header1Styles]}>
         <Link href="/(root)/(private)/(modal)/location" asChild>
           <TouchableOpacity style={styles.locationButton}>
             <View style={styles.locationButtonIcon}>
@@ -30,17 +141,21 @@ export default function RestaurantHeader({
           </TouchableOpacity>
         </Link>
         <View style={styles.rightIcons}>
-          <TouchableOpacity style={styles.iconButton}>
-            <Ionicons name="filter" size={20} />
-          </TouchableOpacity>
+          <Link href={`/(root)/(private)/(modal)/filter`} asChild>
+            <TouchableOpacity style={styles.iconButton}>
+              <Ionicons name="filter" size={20} />
+            </TouchableOpacity>
+          </Link>
           <TouchableOpacity style={styles.iconButton}>
             <Ionicons name="map-outline" size={20} />
           </TouchableOpacity>
         </View>
       </Animated.View>
-      <Animated.View style={[styles.header2]}>
+      <Animated.View style={[styles.header2, header2Styles]}>
         <View style={styles.centerContent}>
-          <Text style={styles.titleSmall}>{title}</Text>
+          <Animated.Text style={[styles.titleSmall, header2TitleStyles]}>
+            {title}
+          </Animated.Text>
           <Link href="/(root)/(private)/(modal)/location" asChild>
             <TouchableOpacity style={styles.locationSmall}>
               <Text style={styles.locationText}>London</Text>
@@ -49,9 +164,11 @@ export default function RestaurantHeader({
           </Link>
         </View>
         <View style={styles.rightIcons}>
-          <TouchableOpacity style={styles.iconButton}>
-            <Ionicons name="filter" size={20} />
-          </TouchableOpacity>
+          <Link href={`/(root)/(private)/(modal)/filter`} asChild>
+            <TouchableOpacity style={styles.iconButton}>
+              <Ionicons name="filter" size={20} />
+            </TouchableOpacity>
+          </Link>
         </View>
       </Animated.View>
     </Animated.View>
@@ -67,9 +184,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     zIndex: 100,
     // boxShadow: "0px 2px 4px -2px rgba(0, 0, 0, 0.2)",
-    // shadowColor: '#000',
-    // shadowOffset: { width: 0, height: 2 },
-    // shadowRadius: 4,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 4,
   },
   header1: {
     paddingHorizontal: 16,
