@@ -3,9 +3,9 @@ import React from "react";
 import RestaurantList from "@/components/RestaurantList";
 import Animated, {
   useAnimatedRef,
-  useAnimatedScrollHandler,
+  // useAnimatedScrollHandler,
+  // useSharedValue,
   useScrollOffset,
-  useSharedValue,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import CategoryList from "@/components/CategoryList";

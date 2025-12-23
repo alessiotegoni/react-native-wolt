@@ -129,7 +129,7 @@ export default function RestaurantHeader({
       style={[styles.headerContainer, shadowStyles, { paddingTop: insets.top }]}
     >
       <Animated.View style={[styles.header1, header1Styles]}>
-        <Link href="/(root)/(private)/(modal)/location" asChild>
+        <Link href="/(root)/(private)/(modals)/location" asChild>
           <TouchableOpacity style={styles.locationButton}>
             <View style={styles.locationButtonIcon}>
               <Ionicons name="business-outline" size={16} />
@@ -139,12 +139,12 @@ export default function RestaurantHeader({
           </TouchableOpacity>
         </Link>
         <View style={styles.rightIcons}>
-          <Link href={`/(root)/(private)/(modal)/filter`} asChild>
+          <Link href={`/(root)/(private)/(modals)/filter`} asChild>
             <TouchableOpacity style={styles.iconButton}>
               <Ionicons name="filter" size={20} />
             </TouchableOpacity>
           </Link>
-          <Link href="/(root)/(private)/(modal)/map" asChild>
+          <Link href="/(root)/(private)/(custom)/map" asChild>
             <TouchableOpacity style={styles.iconButton}>
               <Ionicons name="map-outline" size={20} />
             </TouchableOpacity>
@@ -156,7 +156,7 @@ export default function RestaurantHeader({
           <Animated.Text style={[styles.titleSmall, header2TitleStyles]}>
             {title}
           </Animated.Text>
-          <Link href="/(root)/(private)/(modal)/location" asChild>
+          <Link href="/(root)/(private)/(modals)/location" asChild>
             <TouchableOpacity style={styles.locationSmall}>
               <Text style={styles.locationText}>London</Text>
               <Ionicons name="chevron-down" size={15} />
@@ -164,7 +164,7 @@ export default function RestaurantHeader({
           </Link>
         </View>
         <View style={styles.rightIcons}>
-          <Link href={`/(root)/(private)/(modal)/filter`} asChild>
+          <Link href={`/(root)/(private)/(modals)/filter`} asChild>
             <TouchableOpacity style={styles.iconButton}>
               <Ionicons name="filter" size={20} />
             </TouchableOpacity>

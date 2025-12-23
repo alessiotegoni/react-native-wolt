@@ -40,7 +40,7 @@ export default function RestaurantList() {
     <>
       {restaurants?.map((item) => (
         <View key={item.id}>
-          <Link href={`/(modal)/(restaurant)/${item.id}`} asChild>
+          <Link href={`/(custom)/(restaurant)/${item.id}`} asChild>
             <TouchableOpacity style={styles.card}>
               <Image source={item.image} style={styles.image} />
               <View style={styles.info}>

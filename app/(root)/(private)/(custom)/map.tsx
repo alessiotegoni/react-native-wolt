@@ -124,7 +124,7 @@ export default function MapScreen() {
           <Ionicons name="chevron-back" size={22} color={Colors.muted} />
         </TouchableOpacity>
         <View style={styles.headerRight}>
-          <Link href={`/(root)/(private)/(modal)/filter`} asChild>
+          <Link href={`/(root)/(private)/(modals)/filter`} asChild>
             <TouchableOpacity style={styles.backButton}>
               <Ionicons name="filter" size={22} />
             </TouchableOpacity>
@@ -151,7 +151,7 @@ export default function MapScreen() {
         }}
         onMarkerClick={(marker) =>
           router.push({
-            pathname: "/(root)/(private)/(modal)/(restaurant)/[id]",
+            pathname: "/(root)/(private)/(custom)/(restaurant)/[id]",
             params: { id: marker.id || 0 },
           })
         }
@@ -176,7 +176,7 @@ export default function MapScreen() {
               style={styles.card}
               onPress={() =>
                 router.push({
-                  pathname: "/(root)/(private)/(modal)/(restaurant)/[id]",
+                  pathname: "/(root)/(private)/(custom)/(restaurant)/[id]",
                   params: { id: restaurant.id },
                 })
               }
