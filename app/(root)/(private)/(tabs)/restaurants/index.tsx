@@ -2,7 +2,9 @@ import { View, Text } from "react-native";
 import React from "react";
 import RestaurantList from "@/components/RestaurantList";
 import Animated, {
+  useAnimatedRef,
   useAnimatedScrollHandler,
+  useScrollOffset,
   useSharedValue,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -11,19 +13,23 @@ import RestaurantHeader from "@/components/RestaurantHeader";
 
 export default function ReastaurantsScreen() {
   const insets = useSafeAreaInsets();
-  const scrollOffset = useSharedValue(0);
 
-  const scrollHandler = useAnimatedScrollHandler({
-    onScroll: (e) => {
-      scrollOffset.value = e.contentOffset.y;
-    },
-  });
+  const ref = useAnimatedRef<Animated.ScrollView>()
+  const scrollOffset = useScrollOffset(ref)
+
+  // const scrollOffset = useSharedValue(0);
+  // const scrollHandler = useAnimatedScrollHandler({
+  //   onScroll: (e) => {
+  //     scrollOffset.value = e.contentOffset.y;
+  //   },
+  // });
 
   return (
     <View className="flex-1">
       <RestaurantHeader title="Restaurants" scrollOffset={scrollOffset} />
       <Animated.ScrollView
-        onScroll={scrollHandler}
+        // onScroll={scrollHandler}
+        ref={ref}
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: 60 + insets.top }}

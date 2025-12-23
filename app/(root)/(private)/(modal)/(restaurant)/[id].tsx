@@ -11,7 +11,7 @@ export default function RestaurantScreen() {
   console.log(data);
 
   return (
-    <View>
+    <View className="flex-1 bg-amber-300">
       <Text>RestaurantScreen</Text>
     </View>
   );

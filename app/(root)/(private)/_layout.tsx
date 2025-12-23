@@ -1,14 +1,26 @@
+import { Stack } from "@/components/Stack";
 import { Ionicons } from "@expo/vector-icons";
-import { router, Stack } from "expo-router";
+import { router } from "expo-router";
 import React from "react";
 import { Platform, TouchableOpacity } from "react-native";
+import Transition from "react-native-screen-transitions";
 
 export default function PrivateLayout() {
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+    <Stack>
       <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="(modal)/map" />
-      <Stack.Screen name="(modal)/(restaurant)/[id]" />
+      <Stack.Screen
+        name="(modal)/map"
+        options={{
+          ...Transition.Presets.SharedAppleMusic({ sharedBoundTag: "" }),
+        }}
+      />
+      <Stack.Screen
+        name="(modal)/(restaurant)/[id]"
+        options={{
+          ...Transition.Presets.DraggableCard(),
+        }}
+      />
       <Stack.Screen
         name="(modal)/location"
         options={{

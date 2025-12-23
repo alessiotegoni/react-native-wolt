@@ -39,22 +39,19 @@ export default function MapScreen() {
       console.log("last known position", location);
 
       // If no last known, try current with lower accuracy (better for emulator)
-      if (!location) {
-        location = await Location.getCurrentPositionAsync({
-          accuracy: Location.Accuracy.Balanced,
-        });
-      }
+      // if (!location) {
+      //   location = await Location.getCurrentPositionAsync({
+      //     accuracy: Location.Accuracy.Balanced,
+      //   });
+      // }
 
-      if (location && mapRef.current) {
-        console.log("Location found:", location);
-        mapRef.current.setCameraPosition({
-          coordinates: {
-            latitude: 51.96,
-            longitude: 7.63,
-          },
-          zoom: 14,
-        });
-      }
+      mapRef.current?.setCameraPosition({
+        coordinates: {
+          latitude: 51.96,
+          longitude: 7.63,
+        },
+        zoom: 14,
+      });
     } catch (error) {
       console.error("Error getting location:", error);
       // Optional: alert user if needed, but logging is enough for dev
@@ -94,7 +91,7 @@ export default function MapScreen() {
     if (marker && mapRef.current) {
       mapRef.current.setCameraPosition({
         coordinates: marker.coordinates,
-        zoom: 30,
+        zoom: 20,
       });
     }
   }
