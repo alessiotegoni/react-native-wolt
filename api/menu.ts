@@ -50,11 +50,16 @@ export class MenuService {
   /**
    * Get all dishes across all categories
    */
-  async getAllDishes(restaurantId: string): Promise<Dish[]> {
+  async getAllDishes(restaurantId: string, query = ""): Promise<Dish[]> {
     // TODO: Replace with API call when backend is ready
     // return fetch(`/api/restaurants/${restaurantId}/dishes`).then(res => res.json());
     const menu = await this.getMenu(restaurantId);
-    return Promise.resolve(menu.flatMap((category) => category.dishes));
+    const dishes = menu.flatMap((category) => category.dishes);
+    const filteredDishes = dishes.filter(
+      (d) => d.name.includes(query) || d.description.includes(query)
+    );
+
+    return Promise.resolve(filteredDishes);
   }
 
   /**

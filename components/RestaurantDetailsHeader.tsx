@@ -1,12 +1,14 @@
 import { Colors } from "@/constants/theme";
 import { Restaurant } from "@/data/restaurants";
 import { Ionicons } from "@expo/vector-icons";
+import { BlurView } from "expo-blur";
 import { router } from "expo-router";
 import React from "react";
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { Platform, StyleSheet, TouchableOpacity, View } from "react-native";
 import Animated, {
   Extrapolation,
   interpolate,
+  interpolateColor,
   SharedValue,
   useAnimatedStyle,
 } from "react-native-reanimated";
@@ -17,12 +19,16 @@ interface RestaurantDetailsHeaderProps {
   restaurant: Restaurant;
 }
 
+const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
+const AnimatedIonicons = Animated.createAnimatedComponent(Ionicons);
+
 export default function RestaurantDetailsHeader({
   restaurant,
   scrollOffset,
 }: RestaurantDetailsHeaderProps) {
   const insets = useSafeAreaInsets();
 
+  // Search Bar Animation (Center -> Left)
   const searchBarContentStyle = useAnimatedStyle(() => {
     const percent = interpolate(
       scrollOffset.value,
@@ -50,81 +56,258 @@ export default function RestaurantDetailsHeader({
     };
   });
 
+  // Text Cross-Fade (Search -> Restaurant Name)
   const searchTextStyle = useAnimatedStyle(() => {
     const opacity = interpolate(
       scrollOffset.value,
-      [0, 30],
+      [0, 50],
       [1, 0],
       Extrapolation.CLAMP
     );
-
     return { opacity };
   });
 
   const restaurantNameTextStyle = useAnimatedStyle(() => {
     const opacity = interpolate(
       scrollOffset.value,
-      [30, 100],
+      [50, 100],
       [0, 1],
       Extrapolation.CLAMP
     );
-
     return { opacity };
   });
 
+  // Header Background (Transparent -> White)
+  const headerBackgroundStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      scrollOffset.value,
+      [0, 100],
+      [0, 1],
+      Extrapolation.CLAMP
+    );
+    return { opacity, backgroundColor: "#fff" };
+  });
+
+  // Color Animation (White -> Dark)
+  const contentColorStyle = useAnimatedStyle(() => {
+    const color = interpolateColor(
+      scrollOffset.value,
+      [0, 100],
+      [Colors.light, Colors.dark]
+    );
+    return { color };
+  });
+
+  // Shared Style for "Glass to Solid" Buttons (Blur fades out, Solid fades in)
+  const glassLayerStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      scrollOffset.value,
+      [0, 100],
+      [1, 0],
+      Extrapolation.CLAMP
+    );
+    return { opacity };
+  });
+
+  const solidLayerStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      scrollOffset.value,
+      [0, 100],
+      [0, 1],
+      Extrapolation.CLAMP
+    );
+    return { opacity };
+  });
+
+  // Right Icons Swapping
+  const heartButtonStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      scrollOffset.value,
+      [0, 80],
+      [1, 0],
+      Extrapolation.CLAMP
+    );
+    const scale = interpolate(
+      scrollOffset.value,
+      [0, 80],
+      [1, 0.5],
+      Extrapolation.CLAMP
+    );
+    return {
+      opacity,
+      transform: [{ scale }],
+      display: opacity === 0 ? "none" : "flex",
+    };
+  });
+
+  const ellipsisButtonStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      scrollOffset.value,
+      [80, 100],
+      [0, 1],
+      Extrapolation.CLAMP
+    );
+    const scale = interpolate(
+      scrollOffset.value,
+      [0, 100],
+      [0.5, 1],
+      Extrapolation.CLAMP
+    );
+    return {
+      opacity,
+      transform: [{ scale }],
+      display: opacity === 0 ? "none" : "flex",
+    };
+  });
+
   return (
-    <Animated.View style={[styles.headerContainer, { paddingTop: insets.top }]}>
+    <View style={[styles.headerContainer, { paddingTop: insets.top }]}>
+      {/* Animated White Header Background */}
+      <Animated.View
+        style={[
+          StyleSheet.absoluteFill,
+          styles.headerShadow,
+          headerBackgroundStyle,
+        ]}
+      />
+
       <View style={styles.headerContent}>
+        {/* Back Button */}
         <TouchableOpacity
-          style={styles.backButton}
+          style={styles.roundButton}
           onPress={() => router.back()}
         >
-          <Ionicons name="chevron-back" size={25} />
+          <AnimatedBlurView
+            intensity={80}
+            tint="light"
+            style={[
+              StyleSheet.absoluteFill,
+              styles.blurContent,
+              glassLayerStyle,
+            ]}
+          />
+          <Animated.View
+            style={[styles.solidButtonBackground, solidLayerStyle]}
+          />
+          <AnimatedIonicons
+            name="chevron-back"
+            size={25}
+            style={contentColorStyle}
+          />
         </TouchableOpacity>
 
+        {/* Search Bar */}
         <Animated.View style={[styles.searchBar]}>
+          <AnimatedBlurView
+            intensity={80}
+            tint="light"
+            style={[
+              StyleSheet.absoluteFill,
+              styles.blurContent,
+              glassLayerStyle,
+            ]}
+          />
           <Animated.View
-            style={[styles.searchBarContent, searchBarContentStyle]}
+            style={[styles.solidSearchBackground, solidLayerStyle]}
+          />
+
+          <TouchableOpacity
+            activeOpacity={1}
+            style={{ flex: 1 }}
+            onPress={() =>
+              router.push(
+                `/(root)/(private)/(custom)/(restaurant)/${restaurant.id}/search`
+              )
+            }
           >
-            <Ionicons name="search" size={20} color={Colors.dark} />
-            <View>
-              <Animated.Text
+            <Animated.View
+              style={[styles.searchBarContent, searchBarContentStyle]}
+            >
+              <AnimatedIonicons
+                name="search"
+                size={20}
+                style={contentColorStyle}
+              />
+              <View>
+                <Animated.Text
+                  style={[
+                    { fontWeight: "600" },
+                    searchTextStyle,
+                    contentColorStyle,
+                  ]}
+                >
+                  Search
+                </Animated.Text>
+                <Animated.Text
+                  numberOfLines={1}
+                  style={[
+                    {
+                      position: "absolute",
+                      left: 0,
+                      fontWeight: "600",
+                      width: 200,
+                    },
+                    restaurantNameTextStyle,
+                    contentColorStyle,
+                  ]}
+                >
+                  {restaurant.name}
+                </Animated.Text>
+              </View>
+            </Animated.View>
+          </TouchableOpacity>
+        </Animated.View>
+
+        {/* Right Buttons Container - Overlaying Heart and Ellipsis */}
+        <View style={styles.rightButtonsContainer}>
+          {/* Heart Button (Initially Visible) */}
+          <Animated.View style={[styles.actionWrapper, heartButtonStyle]}>
+            <TouchableOpacity style={styles.roundButton}>
+              <AnimatedBlurView
+                intensity={80}
+                tint="light"
                 style={[
-                  { color: Colors.dark, fontWeight: "600" },
-                  searchTextStyle,
+                  StyleSheet.absoluteFill,
+                  styles.blurContent,
+                  glassLayerStyle,
                 ]}
-              >
-                Search
-              </Animated.Text>
-              <Animated.Text
-                numberOfLines={1}
-                style={[
-                  {
-                    color: Colors.dark,
-                    position: "absolute",
-                    left: 0,
-                    fontWeight: "600",
-                    width: 200,
-                  },
-                   restaurantNameTextStyle,
-                ]}
-              >
-                {restaurant.name}
-              </Animated.Text>
-            </View>
+              />
+              <Animated.View
+                style={[styles.solidButtonBackground, solidLayerStyle]}
+              />
+              <AnimatedIonicons
+                name="heart-outline"
+                size={24}
+                style={contentColorStyle}
+              />
+            </TouchableOpacity>
           </Animated.View>
-        </Animated.View>
 
-        <View style={{ width: 40, height: 40 }} />
-
-        <Animated.View style={[styles.iconButton]}>
-          <Ionicons name="heart-outline" size={24} />
-        </Animated.View>
-        <Animated.View style={[styles.iconButton]}>
-          <Ionicons name="ellipsis-horizontal" size={24} />
-        </Animated.View>
+          {/* Ellipsis Button (Initially Hidden) */}
+          <Animated.View style={[styles.actionWrapperAbs, ellipsisButtonStyle]}>
+            <TouchableOpacity style={styles.roundButton}>
+              <AnimatedBlurView
+                intensity={80}
+                tint="light"
+                style={[
+                  StyleSheet.absoluteFill,
+                  styles.blurContent,
+                  glassLayerStyle,
+                ]}
+              />
+              <Animated.View
+                style={[styles.solidButtonBackground, solidLayerStyle]}
+              />
+              <AnimatedIonicons
+                name="ellipsis-horizontal"
+                size={24}
+                style={contentColorStyle}
+              />
+            </TouchableOpacity>
+          </Animated.View>
+        </View>
       </View>
-    </Animated.View>
+    </View>
   );
 }
 
@@ -135,7 +318,9 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 1000,
-    boxShadow: "0px 4px 2px -2px rgba(0, 0, 0, 0.05)",
+  },
+  headerShadow: {
+    boxShadow: "0px 4px 10px 2px rgba(0, 0, 0, 0.05)",
   },
   headerContent: {
     flexDirection: "row",
@@ -144,21 +329,30 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     gap: 8,
   },
-  backButton: {
+  roundButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.light,
     alignItems: "center",
     justifyContent: "center",
-    boxShadow: "0px 4px 2px -2px rgba(0, 0, 0, 0.1)",
+    overflow: "hidden",
+  },
+  solidButtonBackground: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: Colors.light,
+  },
+  solidSearchBackground: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: Colors.light,
+  },
+  blurContent: {
+    backgroundColor:
+      Platform.OS === "android" ? "rgba(255,255,255,0.6)" : "transparent",
   },
   searchBar: {
     height: 40,
     flex: 1,
     borderRadius: 20,
-    gap: 8,
-    backgroundColor: "#fff",
     overflow: "hidden",
   },
   searchBarContent: {
@@ -168,16 +362,24 @@ const styles = StyleSheet.create({
     height: "100%",
     gap: 8,
   },
-  iconButton: {
-    position: "absolute",
+  rightButtonsContainer: {
     width: 40,
     height: 40,
-    top: 12,
-    right: 16,
-    borderRadius: 20,
-    backgroundColor: Colors.light,
+    position: "relative",
+  },
+  actionWrapper: {
+    width: 40,
+    height: 40,
     alignItems: "center",
     justifyContent: "center",
-    boxShadow: "0px 4px 2px -2px rgba(0, 0, 0, 0.1)",
+  },
+  actionWrapperAbs: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    width: 40,
+    height: 40,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });

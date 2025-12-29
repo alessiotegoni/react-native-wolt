@@ -15,7 +15,13 @@ export default function CustomLayout() {
         }}
       />
       <Stack.Screen
-        name="(restaurant)/[id]"
+        name="(restaurant)/[id]/index"
+        options={{
+          ...Transition.Presets.DraggableCard(),
+        }}
+        />
+      <Stack.Screen
+        name="(restaurant)/[id]/search"
         options={{
           ...Transition.Presets.DraggableCard()
         }}
