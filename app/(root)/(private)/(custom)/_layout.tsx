@@ -19,11 +19,17 @@ export default function CustomLayout() {
         options={{
           ...Transition.Presets.DraggableCard(),
         }}
-        />
+      />
       <Stack.Screen
         name="(restaurant)/[id]/search"
         options={{
-          ...Transition.Presets.DraggableCard()
+          ...Transition.Presets.DraggableCard(),
+        }}
+      />
+      <Stack.Screen
+        name="order"
+        options={{
+          ...Transition.Presets.SharedXImage({ sharedBoundTag: "" }),
         }}
       />
     </Stack>

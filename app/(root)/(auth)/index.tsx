@@ -1,5 +1,5 @@
-import AppleAuthButton from "@/components/auth/AppleAuthButton";
-import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
+import AppleAuthButton from "@/components/buttons/auth/AppleAuthButton";
+import GoogleAuthButton from "@/components/buttons/auth/GoogleAuthButton";
 import SmoothInfiniteScroll from "@/components/SmoothInfiniteScroll";
 import { Fonts } from "@/constants/theme";
 import { LinearGradient } from "expo-linear-gradient";

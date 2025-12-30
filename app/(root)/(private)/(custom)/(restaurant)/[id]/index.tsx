@@ -1,7 +1,7 @@
 import CategoryTabs from "@/components/CategoryTabs";
 import MenuItem from "@/components/MenuItem";
 import RestaurantDetailsHeader from "@/components/RestaurantDetailsHeader";
-import ViewOrderButton from "@/components/ViewOrderButton";
+import ViewOrderButton from "@/components/buttons/ViewOrderButton";
 import { Colors } from "@/constants/theme";
 import { Dish, MenuCategory } from "@/data/restaurant_menu";
 import { Restaurant } from "@/data/restaurants";
