@@ -1,3 +1,4 @@
+import CategoryTabs from "@/components/CategoryTabs";
 import MenuItem from "@/components/MenuItem";
 import RestaurantDetailsHeader from "@/components/RestaurantDetailsHeader";
 import { Colors } from "@/constants/theme";
@@ -7,17 +8,16 @@ import { useMenu } from "@/hooks/use-menu";
 import { useRestaurant } from "@/hooks/use-restaurants";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams } from "expo-router";
-import React, { useRef, useState } from "react";
+import { useState } from "react";
 import {
   ActivityIndicator,
   Dimensions,
-  Image,
-  ScrollView,
   SectionList,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
+  ViewToken,
 } from "react-native";
 import Animated, {
   Extrapolation,
@@ -30,8 +30,10 @@ import Svg, { Path } from "react-native-svg";
 
 const { width } = Dimensions.get("window");
 const IMAGE_HEIGHT = 300;
-const STICKY_THRESHOLD_START = 260;
-const STICKY_THRESHOLD_END = 320;
+
+const VIEWABILITY_CONFIG = {
+  itemVisiblePercentThreshold: 100,
+};
 
 const AnimatedSectionList = Animated.createAnimatedComponent(SectionList<Dish>);
 
@@ -42,12 +44,10 @@ function RestaurantContent({
   restaurant: Restaurant;
   menu: MenuCategory[] | undefined;
 }) {
+  const [activeCategory, setActiveCategory] = useState(0);
+
   const sectionListRef = useAnimatedRef<SectionList<Dish>>();
   const sectionScrollOffset = useScrollOffset(sectionListRef);
-
-  const [activeCategory, setActiveCategory] = useState(0);
-  const categoryScrollRef = useRef<ScrollView>(null);
-  const categoryTabWidth = 100;
 
   const logoStyle = useAnimatedStyle(() => {
     const size = interpolate(
@@ -101,6 +101,30 @@ function RestaurantContent({
       data: category.dishes,
     })) ?? [];
 
+  /**
+   * Gestisce il rilevamento della sezione visibile durante lo scroll.
+   * Quando gli elementi diventano visibili (in base alla viewabilityConfig),
+   * viene individuata la sezione del primo elemento visibile e aggiornato l'indice
+   * della categoria attiva. Questo aggiornamento triggera useEffect in CategoryTabs
+   * per scrollare e centrare la tab corrispondente.
+   */
+  function onViewableItemsChange({
+    viewableItems,
+  }: {
+    viewableItems: ViewToken<Dish>[];
+  }) {
+    if (!viewableItems.length) return;
+
+    const firstVisibleSection = viewableItems[0].section;
+    const sectionIndex = sections.findIndex(
+      (s) => s.title === firstVisibleSection.title
+    );
+
+    if (sectionIndex !== -1 && sectionIndex !== activeCategory) {
+      setActiveCategory(sectionIndex);
+    }
+  }
+
   return (
     <View style={styles.container}>
       <Animated.Image
@@ -115,12 +139,22 @@ function RestaurantContent({
         scrollOffset={sectionScrollOffset}
       />
 
+      <CategoryTabs
+        menu={menu}
+        sectionListRef={sectionListRef}
+        scrollOffset={sectionScrollOffset}
+        activeCategory={activeCategory}
+        onActiveCategoryChange={setActiveCategory}
+      />
+
       <AnimatedSectionList
         ref={sectionListRef}
         sections={sections}
         showsVerticalScrollIndicator={false}
         stickySectionHeadersEnabled={false}
-        keyExtractor={(item) => item.id.toString()}
+        onViewableItemsChanged={onViewableItemsChange}
+        viewabilityConfig={VIEWABILITY_CONFIG}
+        keyExtractor={(item) => item.id?.toString()}
         ListHeaderComponent={
           <>
             <View style={styles.imageSpacer} />

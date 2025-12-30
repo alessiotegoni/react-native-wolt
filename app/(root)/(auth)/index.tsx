@@ -1,7 +1,9 @@
-import AppleAuthButton from "@/components/auth/AppleAuthBurtton";
+import AppleAuthButton from "@/components/auth/AppleAuthButton";
 import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 import SmoothInfiniteScroll from "@/components/SmoothInfiniteScroll";
 import { Fonts } from "@/constants/theme";
+import { LinearGradient } from "expo-linear-gradient";
+import { Link } from "expo-router";
 import {
   Image,
   Linking,
@@ -11,8 +13,6 @@ import {
   View,
 } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import { LinearGradient } from "expo-linear-gradient";
-import { Link } from "expo-router";
 
 export default function Index() {
   return (
@@ -92,11 +92,11 @@ const styles = StyleSheet.create({
     lineHeight: 36,
     marginVertical: 10,
   },
-   otherButton: {
-    backgroundColor: '#f0f0f0',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+  otherButton: {
+    backgroundColor: "#f0f0f0",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: 17,
     borderRadius: 12,
     gap: 4,

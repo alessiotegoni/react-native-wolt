@@ -1,6 +1,5 @@
 import { Colors } from "@/constants/theme";
 import type { Dish } from "@/data/restaurant_menu";
-import { Link } from "expo-router";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 interface MenuItemProps {

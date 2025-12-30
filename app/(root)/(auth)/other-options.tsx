@@ -1,4 +1,4 @@
-import AppleAuthButton from "@/components/auth/AppleAuthBurtton";
+import AppleAuthButton from "@/components/auth/AppleAuthButton";
 import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 import { Colors, Fonts } from "@/constants/theme";
 import useUserStore from "@/hooks/use-userstore";

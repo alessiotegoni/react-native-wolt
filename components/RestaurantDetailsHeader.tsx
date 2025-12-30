@@ -13,6 +13,7 @@ import Animated, {
   useAnimatedStyle,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Button, ContextMenu } from "@expo/ui/jetpack-compose";
 
 interface RestaurantDetailsHeaderProps {
   scrollOffset: SharedValue<number>;
@@ -21,6 +22,8 @@ interface RestaurantDetailsHeaderProps {
 
 const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
 const AnimatedIonicons = Animated.createAnimatedComponent(Ionicons);
+
+const isIOS = Platform.OS === "ios";
 
 export default function RestaurantDetailsHeader({
   restaurant,
@@ -166,7 +169,7 @@ export default function RestaurantDetailsHeader({
       <Animated.View
         style={[
           StyleSheet.absoluteFill,
-          styles.headerShadow,
+          // styles.headerShadow,
           headerBackgroundStyle,
         ]}
       />
@@ -177,15 +180,17 @@ export default function RestaurantDetailsHeader({
           style={styles.roundButton}
           onPress={() => router.back()}
         >
-          <AnimatedBlurView
-            intensity={80}
-            tint="light"
-            style={[
-              StyleSheet.absoluteFill,
-              styles.blurContent,
-              glassLayerStyle,
-            ]}
-          />
+          {isIOS && (
+            <AnimatedBlurView
+              intensity={80}
+              tint="light"
+              style={[
+                StyleSheet.absoluteFill,
+                styles.blurContent,
+                glassLayerStyle,
+              ]}
+            />
+          )}
           <Animated.View
             style={[styles.solidButtonBackground, solidLayerStyle]}
           />
@@ -198,15 +203,17 @@ export default function RestaurantDetailsHeader({
 
         {/* Search Bar */}
         <Animated.View style={[styles.searchBar]}>
-          <AnimatedBlurView
-            intensity={80}
-            tint="light"
-            style={[
-              StyleSheet.absoluteFill,
-              styles.blurContent,
-              glassLayerStyle,
-            ]}
-          />
+          {isIOS && (
+            <AnimatedBlurView
+              intensity={80}
+              tint="light"
+              style={[
+                StyleSheet.absoluteFill,
+                styles.blurContent,
+                glassLayerStyle,
+              ]}
+            />
+          )}
           <Animated.View
             style={[styles.solidSearchBackground, solidLayerStyle]}
           />
@@ -263,15 +270,17 @@ export default function RestaurantDetailsHeader({
           {/* Heart Button (Initially Visible) */}
           <Animated.View style={[styles.actionWrapper, heartButtonStyle]}>
             <TouchableOpacity style={styles.roundButton}>
-              <AnimatedBlurView
-                intensity={80}
-                tint="light"
-                style={[
-                  StyleSheet.absoluteFill,
-                  styles.blurContent,
-                  glassLayerStyle,
-                ]}
-              />
+              {isIOS && (
+                <AnimatedBlurView
+                  intensity={80}
+                  tint="light"
+                  style={[
+                    StyleSheet.absoluteFill,
+                    styles.blurContent,
+                    glassLayerStyle,
+                  ]}
+                />
+              )}
               <Animated.View
                 style={[styles.solidButtonBackground, solidLayerStyle]}
               />
@@ -286,23 +295,56 @@ export default function RestaurantDetailsHeader({
           {/* Ellipsis Button (Initially Hidden) */}
           <Animated.View style={[styles.actionWrapperAbs, ellipsisButtonStyle]}>
             <TouchableOpacity style={styles.roundButton}>
-              <AnimatedBlurView
-                intensity={80}
-                tint="light"
-                style={[
-                  StyleSheet.absoluteFill,
-                  styles.blurContent,
-                  glassLayerStyle,
-                ]}
-              />
+              {isIOS && (
+                <AnimatedBlurView
+                  intensity={80}
+                  tint="light"
+                  style={[
+                    StyleSheet.absoluteFill,
+                    styles.blurContent,
+                    glassLayerStyle,
+                  ]}
+                />
+              )}
               <Animated.View
                 style={[styles.solidButtonBackground, solidLayerStyle]}
               />
-              <AnimatedIonicons
+              {/* <AnimatedIonicons
                 name="ellipsis-horizontal"
                 size={24}
                 style={contentColorStyle}
-              />
+              /> */}
+              <ContextMenu style={{ width: 150, height: 50 }}>
+                <ContextMenu.Items>
+                  <Button
+                    // elementColors={{
+                    //   containerColor: "#0000ff",
+                    //   contentColor: "#00ff00",
+                    // }}
+                    leadingIcon="rounded.Info"
+                    onPress={() => console.log("Pressed1")}
+                  >
+                    More info
+                  </Button>
+                  <Button
+                    leadingIcon='filled.Home'
+                    // color="#ff0000"
+                    onPress={() => console.log("Pressed2")}
+                  >
+                    Love it
+                  </Button>
+                </ContextMenu.Items>
+                <ContextMenu.Trigger>
+                  <Button
+                    // leadingIcon="outlined.Info"
+                    trailingIcon="outlined.Info"
+                    variant="bordered"
+                    // style={{ width: 150, height: 50 }}
+                  >
+                    Show menu
+                  </Button>
+                </ContextMenu.Trigger>
+              </ContextMenu>
             </TouchableOpacity>
           </Animated.View>
         </View>
