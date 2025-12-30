@@ -49,6 +49,28 @@ export default function PrivateLayout() {
           ),
         }}
       />
+      <Stack.Screen
+        name="(modals)/(menu)/[id]"
+        options={{
+          headerShown: true,
+          headerTitle: "",
+          contentStyle: { backgroundColor: "#fff" },
+          presentation: "formSheet",
+          sheetAllowedDetents: [1],
+          sheetCornerRadius: 30,
+          sheetGrabberVisible: true,
+          headerShadowVisible: false,
+
+          headerRight: (p) => (
+            <TouchableOpacity
+              onPress={() => router.dismiss()}
+              className="bg-surface-dark rounded-full size-10 flex justify-center items-center"
+            >
+              <Ionicons name="close-sharp" size={28} />
+            </TouchableOpacity>
+          ),
+        }}
+      />
     </Stack>
   );
 }

@@ -1,9 +1,11 @@
 import CategoryTabs from "@/components/CategoryTabs";
 import MenuItem from "@/components/MenuItem";
 import RestaurantDetailsHeader from "@/components/RestaurantDetailsHeader";
+import ViewOrderButton from "@/components/ViewOrderButton";
 import { Colors } from "@/constants/theme";
 import { Dish, MenuCategory } from "@/data/restaurant_menu";
 import { Restaurant } from "@/data/restaurants";
+import { useCartStore } from "@/hooks/use-cartstore";
 import { useMenu } from "@/hooks/use-menu";
 import { useRestaurant } from "@/hooks/use-restaurants";
 import { Ionicons } from "@expo/vector-icons";
@@ -48,6 +50,8 @@ function RestaurantContent({
 
   const sectionListRef = useAnimatedRef<SectionList<Dish>>();
   const sectionScrollOffset = useScrollOffset(sectionListRef);
+
+  const { totalItems } = useCartStore();
 
   const logoStyle = useAnimatedStyle(() => {
     const size = interpolate(
@@ -126,7 +130,7 @@ function RestaurantContent({
   }
 
   return (
-    <View style={styles.container}>
+    <>
       <Animated.Image
         style={[styles.backgroundImage, parallaxStyle]}
         resizeMode="cover"
@@ -155,6 +159,7 @@ function RestaurantContent({
         onViewableItemsChanged={onViewableItemsChange}
         viewabilityConfig={VIEWABILITY_CONFIG}
         keyExtractor={(item) => item.id?.toString()}
+        contentContainerStyle={[totalItems > 0 && { paddingBottom: 100 }]}
         ListHeaderComponent={
           <>
             <View style={styles.imageSpacer} />
@@ -234,7 +239,7 @@ function RestaurantContent({
         )}
         renderItem={({ item }) => <MenuItem dish={item} />}
       />
-    </View>
+    </>
   );
 }
 
@@ -261,7 +266,12 @@ export default function RestaurantScreen() {
     );
   }
 
-  return <RestaurantContent restaurant={restaurant} menu={menu} />;
+  return (
+    <View style={styles.container}>
+      <RestaurantContent restaurant={restaurant} menu={menu} />
+      <ViewOrderButton restaurant={restaurant} />
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({

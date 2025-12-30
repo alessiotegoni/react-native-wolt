@@ -1,5 +1,6 @@
 import { Colors } from "@/constants/theme";
 import type { Dish } from "@/data/restaurant_menu";
+import { Link } from "expo-router";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 interface MenuItemProps {
@@ -8,7 +9,7 @@ interface MenuItemProps {
 
 export default function MenuItem({ dish }: MenuItemProps) {
   return (
-    // <Link href={`/(modal)/(menu)/${dish.id}`} asChild>
+    <Link href={`/(modals)/(menu)/${dish.id}`} asChild>
       <TouchableOpacity style={styles.container} activeOpacity={0.7}>
         <View style={styles.content}>
           <View style={styles.textContainer}>
@@ -28,7 +29,7 @@ export default function MenuItem({ dish }: MenuItemProps) {
           <Image source={dish.image!} style={styles.image} />
         </View>
       </TouchableOpacity>
-    // </Link>
+    </Link>
   );
 }
 
