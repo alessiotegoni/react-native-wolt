@@ -60,13 +60,6 @@ export default function MenuItemScreen() {
   return (
     <>
       <View style={[styles.container]}>
-        {/* Close Button */}
-        <TouchableOpacity
-          style={[styles.closeButton]}
-          onPress={() => router.back()}
-        >
-          <Ionicons name="close" size={24} color="#000" />
-        </TouchableOpacity>
 
         {/* Scrollable Content */}
         <ScrollView

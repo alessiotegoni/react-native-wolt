@@ -56,7 +56,7 @@ export default function PrivateLayout() {
           headerTitle: "",
           contentStyle: { backgroundColor: "#fff" },
           presentation: "formSheet",
-          sheetAllowedDetents: [1],
+          sheetAllowedDetents: [0.90],
           sheetCornerRadius: 30,
           sheetGrabberVisible: true,
           headerShadowVisible: false,

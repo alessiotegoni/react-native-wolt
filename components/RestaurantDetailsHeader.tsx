@@ -13,7 +13,7 @@ import Animated, {
   useAnimatedStyle,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Button, ContextMenu } from "@expo/ui/jetpack-compose";
+// import { Button, ContextMenu } from "@expo/ui/jetpack-compose";
 
 interface RestaurantDetailsHeaderProps {
   scrollOffset: SharedValue<number>;
@@ -309,12 +309,12 @@ export default function RestaurantDetailsHeader({
               <Animated.View
                 style={[styles.solidButtonBackground, solidLayerStyle]}
               />
-              {/* <AnimatedIonicons
+              <AnimatedIonicons
                 name="ellipsis-horizontal"
                 size={24}
                 style={contentColorStyle}
-              /> */}
-              <ContextMenu style={{ width: 150, height: 50 }}>
+              />
+              {/* <ContextMenu style={{ width: 150, height: 50 }}>
                 <ContextMenu.Items>
                   <Button
                     // elementColors={{
@@ -344,7 +344,7 @@ export default function RestaurantDetailsHeader({
                     Show menu
                   </Button>
                 </ContextMenu.Trigger>
-              </ContextMenu>
+              </ContextMenu> */}
             </TouchableOpacity>
           </Animated.View>
         </View>
