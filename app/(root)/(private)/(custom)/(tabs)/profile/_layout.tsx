@@ -8,8 +8,6 @@ export default function ProfileLayout() {
         name="index"
         options={{
           title: "Profile",
-          headerLargeTitleEnabled: true,
-          headerTransparent: true,
         }}
       />
     </Stack>
