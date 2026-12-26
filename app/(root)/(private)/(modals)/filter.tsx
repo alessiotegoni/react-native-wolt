@@ -103,6 +103,7 @@ export default function filterScreen() {
           value={woltPlusOnly}
           onValueChange={setWoltPlusOnly}
           trackColor={{ false: Colors.light, true: Colors.primary }}
+          ios_backgroundColor={Colors.light}
           thumbColor="#fff"
         />
       </View>
